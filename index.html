@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ver una película — Premium Kino Platformasi</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+  <!-- ================= HEADER ================= -->
+  <header>
+    <div class="logo">Ver una <span>película</span></div>
+    <nav id="nav">
+      <button data-view="home" class="active">Bosh sahifa</button>
+      <button data-view="catalog">Katalog</button>
+      <button data-view="favorites">Sevimlilar</button>
+      <button data-view="history">Tarix</button>
+      <button data-view="profile">Profil</button>
+      <button data-view="admin">Admin</button>
+    </nav>
+    <div class="search-box">
+      <span>🔍</span>
+      <input type="text" id="searchInput" placeholder="Kino qidirish...">
+    </div>
+  </header>
+
+  <!-- ================= MAIN ================= -->
+  <main>
+
+    <!-- BOSH SAHIFA -->
+    <section class="view active" id="view-home">
+      <div class="hero">
+        <div class="hero-bg" id="heroBg"></div>
+        <div class="hero-content">
+          <span class="hero-badge">🔥 PREMYERA</span>
+          <h1 id="heroTitle">Interstellar</h1>
+          <p id="heroDesc">Koinot sirlarini ochishga qaratilgan hayratlanarli sayohat.</p>
+          <div class="hero-btns">
+            <button class="btn btn-primary" id="heroPlay">▶ Hozir tomosha qilish</button>
+            <button class="btn btn-ghost" id="heroInfo">ℹ Batafsil</button>
+          </div>
+        </div>
+      </div>
+
+      <h2 class="section-title">Mashhur filmlar</h2>
+      <div class="grid" id="popularGrid"></div>
+
+      <h2 class="section-title">Yangi qo'shilganlar</h2>
+      <div class="grid" id="newGrid"></div>
+
+      <h2 class="section-title">Davom ettirish</h2>
+      <div class="grid" id="continueGrid"></div>
+    </section>
+
+    <!-- KATALOG -->
+    <section class="view" id="view-catalog">
+      <h2 class="section-title">Kino va seriallar katalogi</h2>
+      <div class="filters" id="genreFilters"></div>
+      <div class="filters" id="typeFilters">
+        <button class="chip active" data-type="all">Barchasi</button>
+        <button class="chip" data-type="movie">Filmlar</button>
+        <button class="chip" data-type="series">Seriallar</button>
+      </div>
+      <div class="grid" id="catalogGrid"></div>
+    </section>
+
+    <!-- SEVIMLILAR -->
+    <section class="view" id="view-favorites">
+      <h2 class="section-title">Sevimlilar ro'yxati</h2>
+      <div class="grid" id="favGrid"></div>
+    </section>
+
+    <!-- TARIX -->
+    <section class="view" id="view-history">
+      <h2 class="section-title">Tomosha tarixi</h2>
+      <div class="grid" id="historyGrid"></div>
+    </section>
+
+    <!-- BATAFSIL -->
+    <section class="view" id="view-detail">
+      <div class="detail-back" id="detailBack">← Orqaga qaytish</div>
+      <div class="detail-head">
+        <div class="detail-poster" id="detailPoster"></div>
+        <div class="detail-info">
+          <h1 id="detailTitle"></h1>
+          <div class="detail-meta" id="detailMeta"></div>
+          <p class="desc" id="detailDesc"></p>
+          <div class="detail-actions">
+            <button class="btn btn-primary" id="detailPlay">▶ Tomosha qilish</button>
+            <button class="btn btn-ghost" id="detailFav">♡ Sevimlilarga</button>
+            <button class="btn btn-ghost" id="detailTrailer">🎬 Treyler</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLAYER -->
+    <section class="view" id="view-player">
+      <div class="detail-back" id="playerBack">← Orqaga qaytish</div>
+      <div class="player-wrap">
+        <div class="player-screen" id="playerScreen">
+          <div class="bg-poster" id="playerBg"></div>
+          <button class="play-big" id="playBig">▶</button>
+        </div>
+        <div class="player-bar">
+          <button class="btn-sm" id="playerPlayBtn">▶</button>
+          <div class="progress"><div class="progress-fill" id="progressFill"></div></div>
+          <span class="time" id="playerTime">00:00 / 00:00</span>
+        </div>
+      </div>
+      <div class="detail-info">
+        <h1 id="playerTitle"></h1>
+        <p class="desc" id="playerDesc"></p>
+      </div>
+    </section>
+
+    <!-- PROFIL -->
+    <section class="view" id="view-profile">
+      <h2 class="section-title">Profil va sozlamalar</h2>
+      <div class="profile-card">
+        <div class="avatar" id="profileAvatar">F</div>
+        <h3 id="profileName">Foydalanuvchi</h3>
+        <div class="sub" id="profileEmail">user@verunapelicula.uz</div>
+        <div class="form-row">
+          <label>Ism</label>
+          <input type="text" id="profileNameInput" placeholder="Ismingiz">
+        </div>
+        <div class="form-row">
+          <label>Email</label>
+          <input type="email" id="profileEmailInput" placeholder="email@example.com">
+        </div>
+        <div class="form-row">
+          <label>Til</label>
+          <select id="profileLang">
+            <option value="uz">O'zbekcha</option>
+            <option value="ru">Русский</option>
+            <option value="en">English</option>
+            <option value="es">Español</option>
+          </select>
+        </div>
+        <button class="btn btn-primary" id="profileSave">💾 Saqlash</button>
+        <div class="stats">
+          <div class="stat"><b id="statFav">0</b><span>Sevimlilar</span></div>
+          <div class="stat"><b id="statHistory">0</b><span>Ko'rilgan</span></div>
+          <div class="stat"><b id="statTotal">0</b><span>Jami kontent</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ADMIN -->
+    <section class="view" id="view-admin">
+      <h2 class="section-title">Admin panel</h2>
+
+      <div class="admin-panel">
+        <h3>➕ Yangi kino/serial qo'shish</h3>
+        <div class="form-grid">
+          <div class="form-row">
+            <label>Nomi</label>
+            <input type="text" id="adminTitle" placeholder="Kino nomi">
+          </div>
+          <div class="form-row">
+            <label>Turi</label>
+            <select id="adminType">
+              <option value="movie">Film</option>
+              <option value="series">Serial</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label>Janr</label>
+            <select id="adminGenre">
+              <option>Fantastika</option>
+              <option>Jangari</option>
+              <option>Drama</option>
+              <option>Komediya</option>
+              <option>Detektiv</option>
+              <option>Qo'rqinchli</option>
+              <option>Animatsiya</option>
+              <option>Hujjatli</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label>Yil</label>
+            <input type="number" id="adminYear" placeholder="2024">
+          </div>
+          <div class="form-row">
+            <label>Reyting</label>
+            <input type="number" id="adminRating" step="0.1" min="0" max="10" placeholder="8.5">
+          </div>
+          <div class="form-row">
+            <label>Davomiyligi</label>
+            <input type="text" id="adminDuration" placeholder="2h 20m">
+          </div>
+          <div class="form-row">
+            <label>Poster rasm URL</label>
+            <input type="text" id="adminPoster" placeholder="https://...jpg">
+          </div>
+          <div class="form-row">
+            <label>Video URL (iframe)</label>
+            <input type="text" id="adminVideo" placeholder="https://www.youtube.com/embed/...">
+          </div>
+        </div>
+        <div class="form-row">
+          <label>Tavsif</label>
+          <textarea id="adminDesc" rows="2" placeholder="Kino haqida qisqacha..."></textarea>
+        </div>
+        <button class="btn btn-primary" id="adminAdd">Qo'shish</button>
+      </div>
+
+      <div class="admin-panel">
+        <h3>📋 Kontent ro'yxati</h3>
+        <div style="overflow-x:auto">
+          <table>
+            <thead>
+              <tr>
+                <th>Poster</th>
+                <th>Nomi</th>
+                <th>Turi</th>
+                <th>Janr</th>
+                <th>Yil</th>
+                <th>Reyting</th>
+                <th>Amal</th>
+              </tr>
+            </thead>
+            <tbody id="adminTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="./script.js"></script>
+</body>
+</html>
